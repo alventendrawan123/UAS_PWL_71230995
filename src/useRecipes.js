@@ -1,6 +1,7 @@
 import { useState } from "react";
 
-const BASE_URL = "https://www.themealdb.com/api/json/v1/1";
+// Endpoint backend (backend/server.js) yang mengambil data dari TheMealDB
+const BASE_URL = "/api/recipes";
 
 export const useRecipes = () => {
   const [recipes, setRecipes] = useState([]);
@@ -15,7 +16,7 @@ export const useRecipes = () => {
       setError(null);
 
       const response = await fetch(
-        `${BASE_URL}/search.php?s=${encodeURIComponent(term)}`
+        `${BASE_URL}/search?s=${encodeURIComponent(term)}`
       );
 
       // Cek status dulu, karena body respons gagal belum tentu JSON
@@ -23,7 +24,7 @@ export const useRecipes = () => {
         throw new Error("Failed to fetch recipes");
       }
 
-      // TheMealDB mengembalikan meals: null jika tidak ada hasil
+      // meals berupa array kosong jika tidak ada hasil
       const result = await response.json();
       setRecipes(result.meals || []);
     } catch (error) {
@@ -40,7 +41,7 @@ export const useRecipes = () => {
       setIsLoading(true);
       setError(null);
 
-      const response = await fetch(`${BASE_URL}/random.php`);
+      const response = await fetch(`${BASE_URL}/random`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch a random recipe");

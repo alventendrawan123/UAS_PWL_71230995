@@ -4,15 +4,30 @@
 - NIM: 71230995
 - Mata kuliah: Pemrograman Web Lanjut (IT6153), Grup A
 
-Aplikasi pencarian & generator resep (ReactJS + Vite + react-router-dom) memakai API TheMealDB.
+Aplikasi fullstack pencarian & generator resep.
+
+- Frontend: ReactJS + Vite + react-router-dom
+- Backend: Node.js (modul bawaan `node:http`, tanpa library tambahan)
+- Sumber data: API TheMealDB
+
+Alur: React (Fetch API) → backend `/api/recipes` → TheMealDB
 
 ## Menjalankan
 ```
 npm install
 npm run dev
 ```
+`npm run dev` menjalankan backend (port 3001) dan frontend sekaligus. Buka alamat `Local` yang tampil di terminal.
+
+Butuh Node.js 22.12 atau lebih baru.
+
+## Endpoint Backend
+- `GET /api/recipes/search?s=chicken` — cari resep berdasarkan nama
+- `GET /api/recipes/random` — satu resep acak
 
 ## Struktur
+- `backend/server.js` — server API
+- `dev.js` — menjalankan backend dan frontend bersamaan
 - `src/main.jsx` — BrowserRouter
 - `src/App.jsx` — Navbar + Routes (`/`, `/random`, `*`)
 - `src/useRecipes.js` — custom hook (recipes, recipe, isLoading, error) dengan Fetch API
