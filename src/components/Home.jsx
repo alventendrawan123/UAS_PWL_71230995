@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useRecipes } from "../useRecipes";
 import "./Home.css";
 
-function Home() {
+function Home({ t }) {
   const { recipes, isLoading, error, searchRecipes } = useRecipes();
   const [term, setTerm] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
@@ -21,13 +21,13 @@ function Home() {
   return (
     <div className="home">
       <div className="search-area">
-        <h1>Search Recipes</h1>
-        <p className="subtitle">Type a dish name, e.g. chicken, pasta, beef</p>
+        <h1>{t.searchRecipes}</h1>
+        <p className="subtitle">{t.searchSubtitle}</p>
         <form onSubmit={onSubmitSearch} className="search-form">
           <input
             type="text"
             value={term}
-            placeholder="Search a recipe..."
+            placeholder={t.searchPlaceholder}
             onChange={handleChange}
             className="search-input"
           />
@@ -36,18 +36,18 @@ function Home() {
             className="search-button"
             disabled={isLoading}
           >
-            Search
+            {t.searchButton}
           </button>
         </form>
       </div>
 
       <div className="result-area">
-        {isLoading && <p className="info">Loading...</p>}
+        {isLoading && <p className="info">{t.loading}</p>}
 
-        {!isLoading && error && <p className="info error">Error: {error}</p>}
+        {!isLoading && error && <p className="info error">{t.searchError}</p>}
 
         {!isLoading && !error && hasSearched && recipes.length === 0 && (
-          <p className="info">No recipe found :(</p>
+          <p className="info">{t.noRecipe}</p>
         )}
 
         {!isLoading && !error && recipes.length > 0 && (
@@ -58,10 +58,10 @@ function Home() {
                 <div className="card-body">
                   <h3>{item.strMeal}</h3>
                   <p>
-                    <span className="label">Category:</span> {item.strCategory}
+                    <span className="label">{t.category}:</span> {item.strCategory}
                   </p>
                   <p>
-                    <span className="label">Area:</span> {item.strCountry || item.strArea}
+                    <span className="label">{t.area}:</span> {item.strCountry || item.strArea}
                   </p>
                 </div>
               </div>

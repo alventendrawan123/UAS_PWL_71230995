@@ -21,6 +21,9 @@ npm run dev
 
 Butuh Node.js 22.12 atau lebih baru.
 
+## Pilihan Bahasa
+Teks antarmuka bisa diganti antara Inggris (default) dan Indonesia lewat menu di Navbar. Data resep dari TheMealDB tetap berbahasa Inggris.
+
 ## Endpoint Backend
 - `GET /api/recipes/search?s=chicken` — cari resep berdasarkan nama
 - `GET /api/recipes/random` — satu resep acak
@@ -30,6 +33,7 @@ Butuh Node.js 22.12 atau lebih baru.
 - `dev.js` — menjalankan backend dan frontend bersamaan
 - `src/main.jsx` — BrowserRouter
 - `src/App.jsx` — Navbar + Routes (`/`, `/random`, `*`)
+- `src/translations.js` — teks antarmuka bahasa Inggris dan Indonesia
 - `src/useRecipes.js` — custom hook (recipes, recipe, isLoading, error) dengan Fetch API
 - `src/components/Navbar.jsx` + `Navbar.css`
 - `src/components/Home.jsx` + `Home.css` — pencarian resep (card, flex-wrap)

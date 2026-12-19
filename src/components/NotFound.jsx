@@ -19,13 +19,13 @@ const linkStyle = {
   fontWeight: "bold",
 };
 
-function NotFound() {
+function NotFound({ t }) {
   return (
     <div style={containerStyle}>
       <h1 style={codeStyle}>404</h1>
-      <p style={{ fontSize: "20px" }}>Oops, delicious recipe not found!</p>
+      <p style={{ fontSize: "20px" }}>{t.notFound}</p>
       <Link to="/" style={linkStyle}>
-        Back to Search
+        {t.backToSearch}
       </Link>
     </div>
   );
